@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angielski – Unit 3 | Filip</title>
+<style>
+:root{--ink:#24352e;--muted:#64766c;--green:#527b66;--mint:#e7f0e9;--cream:#fbf8ef;--peach:#f5e4d7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}header{padding:22px;border-radius:22px;background:var(--mint);margin-bottom:16px}
+h1{font-size:clamp(25px,6vw,36px);line-height:1.12;margin:0 0 8px}h2{font-size:22px;margin:20px 0 10px}.sub{color:var(--muted);margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{border:0;border-radius:13px;padding:11px 15px;background:#e8e8df;color:var(--ink);font-weight:650;font-size:15px;cursor:pointer}
+nav button.active,.primary{background:var(--green);color:white}.panel{background:white;border-radius:20px;padding:18px;box-shadow:0 5px 22px #24352e0c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}.word{padding:12px;border-radius:14px;background:#f6f4ec;display:flex;align-items:center;gap:11px;min-height:70px}.word b{display:block;font-size:17px}.word span{color:var(--muted)}.word-icon{font-size:30px;line-height:1;flex:0 0 34px;text-align:center}.color-word{justify-content:flex-start;border:1px solid #00000012}.color-word b{font-size:17px}.color-word span{display:block;color:inherit;opacity:.82;font-size:14px}.color-dot{width:28px;height:28px;border-radius:9px;border:1px solid #00000020;flex:0 0 28px;box-shadow:inset 0 0 0 1px #ffffff35}
+.tabs{display:none}.tabs.active{display:block}.flash{min-height:180px;display:grid;place-items:center;text-align:center;background:var(--mint);border-radius:18px;padding:20px;margin:12px 0}.flash strong{font-size:32px}.flash small{color:var(--muted);font-size:17px}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.question{padding:14px 0;border-bottom:1px solid #e8e8df}.question p{font-weight:700;margin:0 0 9px}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.answers button{text-align:left;background:#f3f1e9}.answers button.correct{background:#dcefe1;outline:2px solid #5a956e}.answers button.wrong{background:#f8dfd8;outline:2px solid #bd7464}.feedback{font-size:14px;color:var(--muted);min-height:21px;margin-top:6px}
+#result{font-size:20px;font-weight:750;margin:15px 0}.note{font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:420px){main{padding:14px 11px 35px}.panel{padding:14px}.answers{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main>
+<header><h1>Angielski – Unit 3</h1><p class="sub">Powtórka i quiz dla Filipa · ubrania, obuwie i kolory</p></header>
+<nav><button class="active" data-tab="words">Słówka</button><button data-tab="cards">Fiszki</button><button data-tab="quiz">Test</button></nav>
+<section id="words" class="tabs active panel">
+<h2>Ubrania i obuwie</h2><div class="grid" id="clothes"></div>
+<h2>Kolory</h2><div class="grid" id="colors"></div>
+<h2>Przydatne zwroty</h2><div class="grid" id="phrases"></div>
+</section>
+<section id="cards" class="tabs panel"><h2>Fiszki</h2><p class="sub">Spróbuj przypomnieć sobie znaczenie, a potem odkryj odpowiedź.</p>
+<div class="flash"><div><strong id="front"></strong><br><small id="back" hidden></small></div></div>
+<div class="actions"><button id="prev">← Poprzednia</button><button class="primary" id="reveal">Pokaż tłumaczenie</button><button id="next">Następna →</button></div><p class="note" id="counter"></p></section>
+<section id="quiz" class="tabs panel"><h2>Sprawdź się!</h2><p class="sub">12 pytań. Wybierz jedną poprawną odpowiedź.</p><div id="questions"></div><div id="result"></div><button class="primary" id="retry">Spróbuj jeszcze raz</button></section>
+<p class="note">Powodzenia, Filip! 😊</p>
+</main>
+<script>
+const clothes=[["jacket","kurtka","🧥"],["cap","czapka","🧢"],["socks","skarpetki","🧦"],["trousers","spodnie","👖"],["shirt","koszula","👔"],["dress","sukienka","👗"],["boots","kozaki / buty","🥾"],["shoes","buty","👞"],["T-shirt","koszulka","👕"],["sweater","sweter","🧶"],["shorts","krótkie spodenki","🩳"],["skirt","spódnica","👗"],["sunglasses","okulary przeciwsłoneczne","🕶️"],["jeans","dżinsy","👖"],["trainers","buty sportowe","👟"]];
+const colors=[["red","czerwony","#ef4444","#ffffff"],["blue","niebieski","#3b82f6","#ffffff"],["green","zielony","#22a06b","#ffffff"],["yellow","żółty","#facc15","#3b3210"],["orange","pomarańczowy","#f97316","#ffffff"],["pink","różowy","#f4a6c1","#512638"],["purple","fioletowy","#8b5cf6","#ffffff"],["brown","brązowy","#8b5a2b","#ffffff"],["black","czarny","#252525","#ffffff"],["white","biały","#ffffff","#26352e"]];
+const phrases=[["I’m wearing…","Mam na sobie…","👚"],["I’ve got…","Mam…","🎒"],["Put on your…","Załóż…","🧥"],["Take off your…","Zdejmij…","🧣"],["It’s hot.","Jest gorąco.","☀️"],["It’s cold.","Jest zimno.","❄️"]];
+const all=[...clothes,...colors,...phrases];
+function cards(id,data){
+ const el=document.getElementById(id);
+ if(id==="colors") el.innerHTML=data.map(([a,b,c,d])=>`<div class="word color-word" style="background:${c};color:${d}"><span class="color-dot" style="background:${c}"></span><div><b>${a}</b><span>${b}</span></div></div>`).join("");
+ else el.innerHTML=data.map(([a,b,icon])=>`<div class="word"><span class="word-icon" aria-hidden="true">${icon}</span><div><b>${a}</b><span>${b}</span></div></div>`).join("");
+}
+cards("clothes",clothes);cards("colors",colors);cards("phrases",phrases);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tabs").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+let index=0,shown=false;function showCard(){document.getElementById("front").textContent=all[index][0];document.getElementById("back").textContent=all[index][1];document.getElementById("back").hidden=!shown;document.getElementById("reveal").textContent=shown?"Ukryj tłumaczenie":"Pokaż tłumaczenie";document.getElementById("counter").textContent=`Karta ${index+1} z ${all.length}`}
+function move(n){index=(index+n+all.length)%all.length;shown=false;showCard()}
+document.getElementById("prev").onclick=()=>move(-1);document.getElementById("next").onclick=()=>move(1);document.getElementById("reveal").onclick=()=>{shown=!shown;showCard()};showCard();
+const qs=[
+["Jak po angielsku jest „kurtka”?","jacket",["jacket","shirt","skirt","socks"]],
+["Co oznacza „trousers”?","spodnie",["sukienka","spodnie","buty","czapka"]],
+["Jak po angielsku są „skarpetki”?","socks",["shoes","shorts","socks","boots"]],
+["Co oznacza „dress”?","sukienka",["koszula","spódnica","sukienka","sweter"]],
+["Jak po angielsku jest „buty sportowe”?","trainers",["trainers","trousers","sunglasses","jacket"]],
+["Co oznacza „purple”?","fioletowy",["różowy","fioletowy","brązowy","zielony"]],
+["Jak po angielsku jest „żółty”?","yellow",["orange","white","yellow","blue"]],
+["Co oznacza „brown”?","brązowy",["czarny","brązowy","biały","czerwony"]],
+["Jak po angielsku jest „biały”?","white",["green","black","white","pink"]],
+["„I’m wearing…” oznacza:","Mam na sobie…",["Mam…","Załóż…","Mam na sobie…","Zdejmij…"]],
+["„Put on your…” oznacza:","Załóż…",["Zdejmij…","Załóż…","Mam na sobie…","Jest zimno."]],
+["„It’s cold” oznacza:","Jest zimno.",["Jest gorąco.","Jest zimno.","Mam…","To jest czerwone."]]
+];
+let score=0,done=0;function renderQuiz(){score=0;done=0;document.getElementById("result").textContent="";document.getElementById("questions").innerHTML=qs.map((q,i)=>`<div class="question" data-q="${i}"><p>${i+1}. ${q[0]}</p><div class="answers">${q[2].map(a=>`<button>${a}</button>`).join("")}</div><div class="feedback"></div></div>`).join("");document.querySelectorAll(".question").forEach(el=>el.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{if(el.dataset.done)return;el.dataset.done="1";done++;let q=qs[+el.dataset.q],ok=btn.textContent===q[1];if(ok)score++;el.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add("correct")});if(!ok)btn.classList.add("wrong");el.querySelector(".feedback").textContent=ok?"Świetnie! Poprawna odpowiedź.":`Dobra odpowiedź: ${q[1]}`;if(done===qs.length)document.getElementById("result").textContent=`Twój wynik: ${score} / ${qs.length} ${score>=10?"Brawo!":"Dobra robota — spróbuj ponownie!"}`}))}document.getElementById("retry").onclick=renderQuiz;renderQuiz();
+</script></body></html>
